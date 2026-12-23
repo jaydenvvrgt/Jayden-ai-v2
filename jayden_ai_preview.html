@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<title>JAYDEN AI — Your Intelligence, Your Future</title>
+<style>
+:root{--bg:#080b14;--panel:#0e1422;--panel2:#111a2b;--line:#202b40;--text:#eef4ff;--muted:#8c9bb5;--blue:#4d8dff;--purple:#9b6cff;--glow:rgba(77,141,255,.2)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% -15%,#172b50 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;height:100vh;overflow:hidden}
+button,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{height:100vh;display:flex}
+.sidebar{width:265px;background:rgba(9,13,23,.92);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 25px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-weight:900;box-shadow:0 0 25px var(--glow)}.brand-name{font-size:17px;font-weight:800;letter-spacing:1.4px}.brand-name span{color:#8bb7ff}
+.new-chat{border:1px solid #35517d;background:linear-gradient(110deg,rgba(53,111,211,.2),rgba(126,82,207,.13));padding:12px 14px;border-radius:12px;text-align:left;font-weight:650;display:flex;gap:10px;align-items:center}.new-chat:hover{border-color:var(--blue);background:#172640}
+.side-label{color:#6f809d;font-size:10px;letter-spacing:1.6px;font-weight:800;margin:27px 9px 10px}.history{display:grid;gap:5px}.history button{border:0;background:transparent;text-align:left;color:#aab7cc;padding:10px;border-radius:9px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history button:hover,.history button.active{background:#151f31;color:white}
+.sidebar-bottom{margin-top:auto}.plan{border:1px solid var(--line);border-radius:13px;padding:13px;background:linear-gradient(145deg,#111c30,#111322)}.plan strong{display:block;font-size:13px}.plan p{color:var(--muted);font-size:11px;margin:5px 0 0}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}.topbar{height:72px;border-bottom:1px solid rgba(32,43,64,.75);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.model-select{border:1px solid var(--line);background:#101827;padding:9px 12px;border-radius:10px;color:#dce8ff;font-size:13px}.top-right{display:flex;align-items:center;gap:12px}.status{color:#91a4c2;font-size:12px;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#45d6a1;box-shadow:0 0 9px #45d6a1}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#385d9c,#8158bd);display:grid;place-items:center;font-size:12px;font-weight:800}
+.chat-area{flex:1;overflow:auto;padding:35px 20px 20px}.welcome{max-width:790px;margin:9vh auto 0;text-align:center}.orb{width:66px;height:66px;margin:0 auto 24px;border-radius:22px;background:linear-gradient(135deg,#357fe9,#8958d6);display:grid;place-items:center;font-size:30px;box-shadow:0 0 60px rgba(75,123,255,.28);transform:rotate(-5deg)}h1{font-size:clamp(34px,5vw,53px);line-height:1.08;letter-spacing:-2px;margin:0 0 15px}.gradient{background:linear-gradient(90deg,#8cc4ff,#a58bff);-webkit-background-clip:text;background-clip:text;color:transparent}.subtitle{color:#9aa9c1;font-size:15px;margin:0 auto 35px;max-width:510px}
+.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;max-width:660px;margin:auto}.suggestion{border:1px solid var(--line);background:rgba(17,26,43,.72);border-radius:13px;padding:15px;text-align:left;transition:.2s}.suggestion:hover{border-color:#527dc2;transform:translateY(-2px);background:#15233a}.suggestion b{display:block;font-size:13px;margin-bottom:4px}.suggestion span{color:var(--muted);font-size:12px}.suggestion i{font-style:normal;margin-right:8px}
+.messages{max-width:790px;margin:0 auto;display:grid;gap:22px}.message{display:flex;gap:12px;align-items:flex-start}.message.user{flex-direction:row-reverse}.msg-icon{width:30px;height:30px;flex-shrink:0;border-radius:10px;background:linear-gradient(135deg,#367fe7,#875bd4);display:grid;place-items:center;font-size:12px;font-weight:800}.message.user .msg-icon{background:#25334b}.bubble{max-width:min(82%,650px);padding:12px 15px;border:1px solid var(--line);border-radius:5px 14px 14px 14px;background:#111a2a;color:#e1e9f7;white-space:pre-wrap}.message.user .bubble{background:#1a2b47;border-radius:14px 5px 14px 14px}
+.composer-wrap{padding:12px 20px 22px}.composer{max-width:790px;margin:auto;border:1px solid #2a3b58;background:rgba(15,23,38,.96);border-radius:17px;padding:12px 13px 10px;box-shadow:0 15px 50px rgba(0,0,0,.22)}.composer:focus-within{border-color:#527fc5;box-shadow:0 0 0 3px rgba(77,141,255,.08)}textarea{width:100%;resize:none;min-height:45px;max-height:150px;border:0;outline:0;background:transparent;color:var(--text);padding:5px 5px 9px;font-size:14px}textarea::placeholder{color:#71819c}.composer-tools{display:flex;align-items:center;justify-content:space-between}.tool-left{display:flex;gap:7px}.tool{border:1px solid transparent;background:transparent;color:#94a5c0;border-radius:9px;padding:7px 10px;font-size:12px}.tool:hover,.tool.on{background:#192943;border-color:#2b456d;color:#b9d5ff}.send{width:35px;height:35px;border:0;border-radius:11px;background:linear-gradient(135deg,#438cf4,#8a5ce0);font-size:17px;font-weight:800;box-shadow:0 5px 18px rgba(76,123,230,.25)}.disclaimer{text-align:center;color:#63738d;font-size:10px;margin:9px 0 0}
+.mobile-brand{display:none}
+@media(max-width:760px){.sidebar{display:none}.topbar{height:62px;padding:0 15px}.mobile-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:1px}.mobile-brand .logo{width:29px;height:29px;border-radius:9px;font-size:12px}.status{display:none}.chat-area{padding:20px 14px}.welcome{margin-top:8vh}.suggestions{grid-template-columns:1fr}.composer-wrap{padding:10px 12px 16px}.model-select{max-width:150px}.top-right{gap:7px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">J</div><div class="brand-name">JAYDEN <span>AI</span></div></div>
+  <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+  <div class="side-label">WORKSPACE</div>
+  <div class="history" id="history"><button class="active">✦ &nbsp; New conversation</button></div>
+  <div class="sidebar-bottom"><div class="side-label">YOUR AI PLATFORM</div><div class="plan"><strong>✧ Built for big ideas</strong><p>Your next-generation AI workspace. Connect an AI provider to enable live responses.</p></div></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="mobile-brand"><div class="logo">J</div>JAYDEN AI</div>
+    <select class="model-select" aria-label="Choose model"><option>Jayden • Auto</option><option>Jayden • Reasoning</option><option>Jayden • Creative</option><option>Jayden • Fast</option></select>
+    <div class="top-right"><div class="status"><span class="dot"></span> Interface preview</div><div class="avatar">J</div></div>
+  </header>
+  <section class="chat-area" id="chatArea">
+    <div class="welcome" id="welcome">
+      <div class="orb">✦</div>
+      <h1>Meet your next<br><span class="gradient">big idea partner.</span></h1>
+      <p class="subtitle">Ask questions, explore ideas, write code, and get help turning ambitious plans into reality.</p>
+      <div class="suggestions">
+        <button class="suggestion" data-prompt="Help me plan and build a new app."><b><i>⌘</i> Build something</b><span>Plan an app or website from scratch</span></button>
+        <button class="suggestion" data-prompt="Explain a difficult topic in a simple way."><b><i>✧</i> Learn something</b><span>Make a complex topic easier to understand</span></button>
+        <button class="suggestion" data-prompt="Help me brainstorm creative ideas for a project."><b><i>◈</i> Explore ideas</b><span>Brainstorm and think through possibilities</span></button>
+        <button class="suggestion" data-prompt="Help me write and debug some code."><b><i>⌁</i> Write code</b><span>Start, improve, or troubleshoot a project</span></button>
+      </div>
+    </div>
+    <div class="messages" id="messages"></div>
+  </section>
+  <footer class="composer-wrap">
+    <div class="composer">
+      <textarea id="prompt" rows="1" placeholder="Message Jayden AI..." aria-label="Message Jayden AI"></textarea>
+      <div class="composer-tools"><div class="tool-left"><button class="tool" id="attach">＋ Attach</button><input type="file" id="file" hidden><button class="tool" id="web">◎ Web search</button></div><button class="send" id="send" aria-label="Send message">↑</button></div>
+    </div>
+    <div class="disclaimer">JAYDEN AI preview · Connect an AI service to enable real AI answers.</div>
+  </footer>
+</main>
+</div>
+<script>
+const promptBox=document.getElementById('prompt'), messages=document.getElementById('messages'), welcome=document.getElementById('welcome'), historyList=document.getElementById('history');
+let webOn=false, firstMessage=true;
+function addMessage(text,who){const row=document.createElement('div');row.className='message '+who;const icon=document.createElement('div');icon.className='msg-icon';icon.textContent=who==='user'?'Y':'J';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.append(icon,bubble);messages.append(row);document.getElementById('chatArea').scrollTop=document.getElementById('chatArea').scrollHeight;}
+function send(){const text=promptBox.value.trim();if(!text)return;welcome.style.display='none';addMessage(text,'user');promptBox.value='';promptBox.style.height='45px';if(firstMessage){const item=document.createElement('button');item.textContent='✦  '+text;historyList.prepend(item);firstMessage=false;}
+const note=webOn?'Web search is selected. ':'';
+addMessage(note+'This is the JAYDEN AI interface preview. To generate real answers, this website needs a secure backend connected to an AI model API. The chat screen and controls are ready for that integration.','assistant');}
+document.getElementById('send').addEventListener('click',send);
+promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+promptBox.addEventListener('input',()=>{promptBox.style.height='auto';promptBox.style.height=Math.min(promptBox.scrollHeight,150)+'px';});
+document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>{promptBox.value=b.dataset.prompt;promptBox.focus();}));
+document.getElementById('newChat').addEventListener('click',()=>{messages.innerHTML='';welcome.style.display='block';firstMessage=true;promptBox.value='';historyList.innerHTML='<button class="active">✦ &nbsp; New conversation</button>';});
+document.getElementById('web').addEventListener('click',e=>{webOn=!webOn;e.currentTarget.classList.toggle('on',webOn);e.currentTarget.textContent=webOn?'◎ Web search on':'◎ Web search';});
+document.getElementById('attach').addEventListener('click',()=>document.getElementById('file').click());
+document.getElementById('file').addEventListener('change',e=>{if(e.target.files.length){document.getElementById('attach').textContent='＋ '+e.target.files[0].name;}});
+</script>
+</body>
+</html>
